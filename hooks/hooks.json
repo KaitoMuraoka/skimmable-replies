@@ -1,0 +1,29 @@
+{
+  "description": "Make replies skimmable",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/rules.md"
+            ]
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "timeout": 30,
+            "prompt": "You judge whether Claude's reply follows the \"written to be skimmed\" style. Input JSON: $ARGUMENTS\n\nDecide in this order and return only JSON.\n1. If stop_hook_active is true, return {\"ok\": true} without reading the content.\n2. If last_assistant_message is empty or a short reply of about one sentence, return {\"ok\": true}.\n3. If most of last_assistant_message is code blocks, commands, or a list of steps, return {\"ok\": true}.\n4. Return {\"ok\": false, \"reason\": \"...\"} only if one of the following is clear:\n   - It opens with a greeting, preamble, or narration of work (e.g. \"Let me check...\", \"Sure!\")\n   - The conclusion is not in the first 1-2 lines; it starts with background or history\n   - Repetition or rephrasing of the same content stands out\n   - Long paragraphs continue without headings or bullets, so the structure is not visible at a glance\n   In reason, state the violation and how to fix it in 1-2 sentences, in the same language as the reply. Tell Claude to output only the rewritten reply, with no apology or preamble.\n5. If unsure, return {\"ok\": true}."
+          }
+        ]
+      }
+    ]
+  }
+}
