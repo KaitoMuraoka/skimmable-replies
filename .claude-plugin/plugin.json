@@ -1,0 +1,9 @@
+{
+  "name": "skimmable-replies",
+  "version": "0.1.0",
+  "description": "Make Claude's replies skimmable: conclusion first, short sentences, clear structure",
+  "author": {
+    "name": "KaitoMuraoka"
+  },
+  "license": "MIT"
+}
