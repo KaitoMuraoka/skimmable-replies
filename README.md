@@ -22,14 +22,22 @@ Hooks do not run in the regular chat screen or in cloud sessions, so it has no e
 
 ## Usage
 
+Clone the repository:
+
 ```sh
-claude --plugin-dir /path/to/skimmable-replies
+git clone https://github.com/KaitoMuraoka/skimmable-replies.git
+```
+
+Start Claude Code with the plugin, from the directory where you cloned it:
+
+```sh
+claude --plugin-dir ./skimmable-replies
 ```
 
 Validate:
 
 ```sh
-claude plugin validate /path/to/skimmable-replies
+claude plugin validate ./skimmable-replies
 ```
 
 ## Changing the rules
