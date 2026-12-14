@@ -2,7 +2,7 @@
 
 A plugin that makes Claude write every reply on the assumption that it will not be read in full.
 
-## Same question, two replies
+## Why install this
 
 You ask Claude Code: "Why are the tests failing?"
 
