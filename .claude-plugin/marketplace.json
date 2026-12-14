@@ -1,0 +1,16 @@
+{
+  "name": "skimmable-replies",
+  "owner": {
+    "name": "KaitoMuraoka"
+  },
+  "metadata": {
+    "description": "Plugin that makes Claude's replies skimmable"
+  },
+  "plugins": [
+    {
+      "name": "skimmable-replies",
+      "source": "./",
+      "description": "Make Claude's replies skimmable: conclusion first, short sentences, clear structure"
+    }
+  ]
+}

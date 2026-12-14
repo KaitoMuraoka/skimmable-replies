@@ -22,14 +22,25 @@ Hooks do not run in the regular chat screen or in cloud sessions, so it has no e
 
 ## Usage
 
-```sh
-claude --plugin-dir /path/to/skimmable-replies
+In a Claude Code session, add this repository as a marketplace and install the plugin:
+
+```
+/plugin marketplace add KaitoMuraoka/skimmable-replies
+/plugin install skimmable-replies@skimmable-replies
 ```
 
-Validate:
+Then run `/reload-plugins`, or start a new session.
 
-```sh
-claude plugin validate /path/to/skimmable-replies
+On Claude Code 2.1.275 or later, one command does both:
+
+```
+/plugin install skimmable-replies --marketplace KaitoMuraoka/skimmable-replies
+```
+
+Update to the latest version:
+
+```
+/plugin marketplace update skimmable-replies
 ```
 
 ## Changing the rules
